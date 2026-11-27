@@ -292,6 +292,66 @@ export function initCompare(box) {
   }
 }
 
+/* ---------- Portrait: arrives as coarse, low-bit blocks and resolves to the photo ---------- */
+export function initPortrait(fig) {
+  const img = fig.querySelector('img');
+  const cv = fig.querySelector('canvas');
+  const tag = fig.querySelector('[data-portrait-tag]');
+  if (!img || !cv || reduce()) return;
+  // [block size in CSS px, bits per colour channel]
+  const steps = [[32, 2], [22, 2], [15, 3], [10, 3], [7, 4], [4, 5], [2, 6]];
+  let state = 'idle';
+  const loaded = () => (img.complete && img.naturalWidth
+    ? Promise.resolve()
+    : new Promise((res, rej) => { img.addEventListener('load', res, { once: true }); img.addEventListener('error', rej, { once: true }); }));
+  const frame = (bs, bits) => {
+    const r = fig.getBoundingClientRect();
+    const W = Math.max(1, r.width), H = Math.max(1, r.height);
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(W / iw, H / ih);
+    const sw = W / s, sh = H / s;
+    const sx = (iw - sw) * 0.5, sy = (ih - sh) * 0.3; // matches object-position: 50% 30%
+    const cw = Math.max(1, Math.round(W / bs)), ch = Math.max(1, Math.round(H / bs));
+    cv.width = cw;
+    cv.height = ch;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+    const L = (1 << bits) - 1;
+    const d = x.getImageData(0, 0, cw, ch);
+    for (let i = 0; i < d.data.length; i += 4) {
+      for (let k = 0; k < 3; k++) d.data[i + k] = Math.round((Math.round((d.data[i + k] / 255) * L) / L) * 255);
+    }
+    x.putImageData(d, 0, 0);
+    if (tag) tag.textContent = `${bits}-bit · ${bs} px`;
+  };
+  const arm = () => {
+    if (state !== 'idle') return;
+    frame(...steps[0]);
+    fig.classList.add('is-armed');
+    state = 'armed';
+  };
+  // cover the photo with its coarsest frame before it scrolls into view
+  whenNear(fig, async () => { try { await loaded(); arm(); } catch (e) { /* photo failed: leave it as it is */ } }, '400px');
+  // then resolve it once, when it is well inside the screen
+  whenNear(fig, async () => {
+    try { await loaded(); } catch (e) { return; }
+    arm();
+    if (state !== 'armed') return;
+    state = 'running';
+    for (const [bs, bits] of steps) {
+      frame(bs, bits);
+      await new Promise((r) => setTimeout(r, 140));
+    }
+    if (tag) tag.textContent = '8-bit · 1 px';
+    fig.classList.add('is-done');
+    fig.classList.remove('is-armed');
+    state = 'done';
+    setTimeout(() => fig.classList.add('is-faded'), 1800);
+  }, '0px 0px -20% 0px');
+}
+
 /* ---------- Degree art: a pixel bar chart that rises left to right ---------- */
 export function initDegreeArt(svg) {
   const g = svg.querySelector('.degree__dots');

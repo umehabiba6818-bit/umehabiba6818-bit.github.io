@@ -1,6 +1,6 @@
 import { initHero } from './hero.js';
 import { initAsk } from './ask.js';
-import { initKMeans, initSRMini, initCompare, initDegreeArt } from './visuals.js';
+import { initKMeans, initSRMini, initCompare, initDegreeArt, initPortrait } from './visuals.js';
 
 const EMAIL = 'ume.habiba6818@gmail.com';
 const GITHUB = 'https://github.com/umehabiba6818-bit';
@@ -198,6 +198,7 @@ const srMini = $('[data-sr-mini]');
 if (srMini) initSRMini(srMini);
 const degreeArt = $('.degree__art');
 if (degreeArt) initDegreeArt(degreeArt);
+$$('[data-portrait]').forEach(initPortrait);
 
 /* ---------- work: tabs on desktop, a full list on phones ---------- */
 const tabsWrap = $('[data-work-tabs]');

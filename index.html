@@ -59,7 +59,7 @@
     "description": "AI engineer for machine learning and generative AI, with experience in LLM training and evaluation, RAG applications, computer vision research, and B2B sales and business development.",
     "email": "mailto:ume.habiba6818@gmail.com",
     "url": "https://umehabiba6818-bit.github.io/",
-    "image": "https://umehabiba6818-bit.github.io/assets/img/og.jpg",
+    "image": "https://umehabiba6818-bit.github.io/assets/img/portrait.jpg",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "GIFT University", "address": "Gujranwala, Pakistan" },
     "hasCredential": [
       { "@type": "EducationalOccupationalCredential", "name": "BS Data Science", "credentialCategory": "degree" },
@@ -188,7 +188,18 @@
     <!-- ABOUT: the profile statement lights up word by word as it scrolls through the screen. -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about__grid">
-        <h2 class="about__title" id="about-title">About me</h2>
+        <div class="about__aside">
+          <h2 class="about__title" id="about-title">About me</h2>
+          <!-- The portrait arrives as coarse, low-bit blocks and resolves to the full photo, like the hero. -->
+          <figure class="portrait" data-portrait>
+            <picture>
+              <source srcset="assets/img/portrait.webp" type="image/webp">
+              <img src="assets/img/portrait.jpg" alt="Portrait of Ume Habiba Tariq" width="432" height="432" loading="lazy" decoding="async">
+            </picture>
+            <canvas class="portrait__px" aria-hidden="true"></canvas>
+            <span class="portrait__tag" aria-hidden="true" data-portrait-tag>8-bit · 1 px</span>
+          </figure>
+        </div>
         <p class="statement" data-statement data-ask data-ask-label="About me">I’m a data science graduate who works on both sides of an AI project. I prepare the data, train and evaluate the models, and ship the app. I also find the client, write the proposal and follow the invoice through to payment.</p>
         <dl class="about__facts">
           <div class="fact" data-ask data-ask-label="About · Education">
@@ -723,6 +734,16 @@
         <div class="contact__lead" data-ask data-ask-label="Contact">
           <h2 class="sec-title" id="contact-title">Contact me about a role <em>or a project</em></h2>
           <p class="sec-lede">I work remotely only. Write to me directly, or fill in the form and your email app will open with the message ready.</p>
+          <div class="contact__me" data-ask-skip>
+            <picture>
+              <source srcset="assets/img/portrait.webp" type="image/webp">
+              <img class="contact__avatar" src="assets/img/portrait.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </picture>
+            <div>
+              <p class="contact__name">Ume Habiba Tariq</p>
+              <p class="contact__role">AI engineer · machine learning and generative AI</p>
+            </div>
+          </div>
           <a class="contact__email" href="mailto:ume.habiba6818@gmail.com" data-email>ume.habiba6818<wbr>@gmail.com</a>
           <div class="contact__actions" data-ask-skip>
             <button class="btn btn--ghost" type="button" data-copy-email><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy email address</span></button>
